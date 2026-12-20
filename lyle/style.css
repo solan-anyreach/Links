@@ -1,23 +1,86 @@
-*{box-sizing:border-box}
-body{--paper:#fff6f0;--ink:#451426;--accent:#922344;background:var(--paper);color:var(--ink);margin:0;font:17px Arial,sans-serif}
-.lyle{--paper:#111b23;--ink:#f1f6fa;--accent:#aedaff}
-main{min-height:100svh;display:grid;grid-template-columns:50% 50%;align-items:center}
-img{width:100%;height:100svh;object-fit:cover;position:sticky;top:0;align-self:start}
-section{width:min(78%,460px);margin:auto;padding:44px 0}
-header,a{display:flex;align-items:center;justify-content:space-between}
-header{color:var(--accent);text-transform:uppercase;letter-spacing:.18em;font:bold 11px Arial}
-b{font-size:24px}
-h1{font:normal clamp(54px,6.6vw,106px)/.94 Georgia,serif;letter-spacing:-.04em;margin:24px 0 36px;text-wrap:balance}
-p{line-height:1.55;margin:0 0 24px}
-a{color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent);padding:0 4px;min-height:58px}
-a:first-child{background:var(--accent);color:var(--paper);font-weight:bold;padding:0 20px;margin-bottom:8px;border:0;border-radius:7px}
-a span{font-size:22px;transition:transform .2s}
-a:hover span{transform:translateX(3px)}
-a:hover{text-decoration:underline;text-underline-offset:4px}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-@media(max-width:760px){
-main{display:block}img{position:static;height:34svh;display:block;object-position:50% 38%}
-section{width:88%;padding:18px 0 26px}
-h1{font-size:clamp(38px,11.7vw,70px);margin:10px 0 23px}
-a{min-height:54px}
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('../fonts/bodoni.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+body {
+  --paper: #fff7f1;
+  --ink: #451426;
+  --accent: #922344;
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0;
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+.lyle {
+  --paper: #111b23;
+  --ink: #f1f6fa;
+  --accent: #aedaff;
+  color-scheme: dark;
+}
+::selection { color: var(--paper); background: var(--accent) }
+main { min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; align-items: center }
+.portrait {
+  position: sticky;
+  inset-block-start: 0;
+  align-self: start;
+  height: 100svh;
+  overflow: hidden;
+}
+img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 38% }
+.lyle img { object-position: 50% 0%; height: 175% }
+section { width: min(78%, 464px); min-width: 0; margin: auto; padding: 42px 0 }
+h1 {
+  font: 500 clamp(3rem, 5.8vw, 5.8rem)/1.06 'Bodoni Moda', Georgia, serif;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  margin: 0 0 42px;
+}
+.confirm h1 { font-size: clamp(2.6rem, 4.8vw, 4.6rem); margin-bottom: 24px }
+p { margin: 0 0 12px; max-width: 39ch }
+.address { color: var(--accent); margin-bottom: 26px; font-size: .94rem; overflow-wrap: anywhere }
+a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  padding: 12px 4px;
+  min-height: 58px;
+  line-height: 1.35;
+}
+.primary {
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 600;
+  padding-inline: 20px;
+  margin-bottom: 8px;
+  border: 0;
+  border-radius: 7px;
+}
+svg { flex: none }
+a:hover { text-decoration: underline; text-underline-offset: 4px }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+@media (prefers-reduced-motion: no-preference) {
+  svg { transition: transform .2s ease-out }
+  a:hover svg { transform: translateX(2px) }
+}
+@media (max-width: 760px) {
+  main { display: block }
+  .portrait { position: static; height: min(47svh, 95vw) }
+  .confirm .portrait { height: min(30svh, 65vw) }
+  section { width: min(88%, 480px); padding: clamp(24px, 5svh, 44px) 0 28px }
+  h1 { font-size: clamp(2.25rem, 11.2vw, 4rem); margin-bottom: 28px }
+  .confirm h1 { font-size: clamp(1.9rem, 9.1vw, 3rem); margin-bottom: 16px }
+  .confirm section { padding-top: 24px }
+  .confirm .primary { font-size: 1rem; padding-inline: 14px; text-wrap: balance }
+  a { min-height: 56px }
+}
+@media (max-height: 630px) and (max-width: 760px) {
+  .confirm .portrait { height: 24svh }
+  .confirm .address { margin-bottom: 16px }
 }
